@@ -13,10 +13,16 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.josevicentesanchez.composefromscratch.ui.theme.ComposeFromScratchTheme
 
 class MainActivity : ComponentActivity() {
@@ -25,16 +31,32 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposeFromScratchTheme {
+
+                val navController = rememberNavController()
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     bottomBar = {
-                        BottomNavigationBar()
+                        BottomNavigationBar(navController)
                     }
                     ) { innerPadding ->
-                    Column(
-                        modifier = Modifier.padding(innerPadding).padding(16.dp)
+                    NavHost(
+                        navController = navController,
+                        startDestination = Destination.Screen1.name,
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .padding(16.dp)
                     ) {
-                        Text (text = "Hello world.")
+                        composable(Destination.Screen1.name) {
+                            Screen1()
+                        }
+
+                        composable(Destination.Screen2.name) {
+                            Screen2()
+                        }
+
+                        composable(Destination.Screen3.name) {
+                            Screen3()
+                        }
                     }
                 }
             }
@@ -43,11 +65,18 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun BottomNavigationBar() {
+fun BottomNavigationBar(navControler: NavHostController) {
+
+    val backStackEntry by navControler.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
     NavigationBar {
         NavigationBarItem(
-            selected = true,
-            onClick = {},
+            selected = currentRoute == Destination.Screen1.name,
+            onClick = {
+                navControler.navigate(Destination.Screen1.name) {
+                    launchSingleTop = true
+                }
+            },
             icon = {
                 Icon(
                     painter = painterResource(R.drawable.house),
@@ -60,8 +89,12 @@ fun BottomNavigationBar() {
         )
 
         NavigationBarItem(
-            selected = true,
-            onClick = {},
+            selected = currentRoute == Destination.Screen2.name,
+            onClick = {
+                navControler.navigate(Destination.Screen2.name) {
+                    launchSingleTop = true
+                }
+            },
             icon = {
                 Icon (
                     painter = painterResource(R.drawable.person),
@@ -74,8 +107,12 @@ fun BottomNavigationBar() {
         )
 
         NavigationBarItem(
-            selected = true,
-            onClick = {},
+            selected = currentRoute == Destination.Screen3.name,
+            onClick = {
+                navControler.navigate(Destination.Screen3.name) {
+                    launchSingleTop = true
+                }
+            },
             icon = {
                 Icon (
                         painter = painterResource(R.drawable.tool_filled),
