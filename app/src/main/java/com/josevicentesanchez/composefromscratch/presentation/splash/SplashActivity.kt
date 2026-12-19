@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
+import com.josevicentesanchez.composefromscratch.presentation.detail.DetailActivity
 import com.josevicentesanchez.composefromscratch.presentation.main.MainActivity
 import com.josevicentesanchez.composefromscratch.ui.theme.ComposeFromScratchTheme
 import kotlinx.coroutines.delay
@@ -23,14 +24,14 @@ class SplashActivity : ComponentActivity() {
 
                 LaunchedEffect(Unit) {
                     delay(2000)
-                    goToMain()
+                    goToDetail()
                 }
             }
         }
     }
 
-    private fun goToMain() {
-        startActivity(Intent(this, MainActivity::class.java))
+    private fun goToDetail() {
+        startActivity(Intent(this, DetailActivity::class.java))
         finish()
     }
 }
