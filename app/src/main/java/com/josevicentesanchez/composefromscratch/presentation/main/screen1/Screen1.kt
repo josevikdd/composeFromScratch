@@ -1,4 +1,4 @@
-package com.josevicentesanchez.composefromscratch
+package com.josevicentesanchez.composefromscratch.presentation.main.screen1
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

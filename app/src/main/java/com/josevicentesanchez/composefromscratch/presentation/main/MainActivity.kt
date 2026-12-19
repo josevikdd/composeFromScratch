@@ -1,10 +1,9 @@
-package com.josevicentesanchez.composefromscratch
+package com.josevicentesanchez.composefromscratch.presentation.main
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -16,13 +15,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.josevicentesanchez.composefromscratch.R
+import com.josevicentesanchez.composefromscratch.presentation.main.screen1.Screen1
+import com.josevicentesanchez.composefromscratch.presentation.main.screen2.Screen2
+import com.josevicentesanchez.composefromscratch.presentation.main.screen3.Screen3
 import com.josevicentesanchez.composefromscratch.ui.theme.ComposeFromScratchTheme
 
 class MainActivity : ComponentActivity() {

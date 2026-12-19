@@ -1,4 +1,4 @@
-package com.josevicentesanchez.composefromscratch
+package com.josevicentesanchez.composefromscratch.presentation.main.screen3
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Slider
+import com.josevicentesanchez.composefromscratch.R
 
 @Composable
 fun Screen3() {

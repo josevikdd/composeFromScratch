@@ -1,4 +1,4 @@
-package com.josevicentesanchez.composefromscratch
+package com.josevicentesanchez.composefromscratch.presentation.splash
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
+import com.josevicentesanchez.composefromscratch.presentation.main.MainActivity
 import com.josevicentesanchez.composefromscratch.ui.theme.ComposeFromScratchTheme
 import kotlinx.coroutines.delay
 

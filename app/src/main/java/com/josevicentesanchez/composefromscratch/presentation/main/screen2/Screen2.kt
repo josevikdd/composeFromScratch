@@ -1,4 +1,4 @@
-package com.josevicentesanchez.composefromscratch
+package com.josevicentesanchez.composefromscratch.presentation.main.screen2
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.josevicentesanchez.composefromscratch.domain.model.Animal
 
 @Composable
 fun Screen2() {

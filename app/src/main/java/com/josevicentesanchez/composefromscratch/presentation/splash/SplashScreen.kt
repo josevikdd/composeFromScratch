@@ -1,4 +1,4 @@
-package com.josevicentesanchez.composefromscratch
+package com.josevicentesanchez.composefromscratch.presentation.splash
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
